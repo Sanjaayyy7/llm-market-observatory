@@ -1,11 +1,10 @@
 # Shared assistant handoff
 
-## Current ownership (2026-11-18)
+## Current ownership (2026-11-18, end of session)
 
-- **Writer: Claude Code** (resumed 2026-11-18 at `b8c64b6`). G8–9 closed on `g9-closeout`, fast-forwarded into local `main`. See the Claude Code change record below.
-- **Incoming Claude Code checkpoint:** `d403154`. Local `main` is at that commit and remains two commits ahead of `origin/main`. The owner approved pushing `c011cd0` and `d403154`. The terminal could not resolve `github.com`, and GitHub returned `404` for `d403154` on recheck. Approval is still scoped to those two commits.
-- The range `d403154..codex/g12-refresh` contains the Codex work. Each commit carries `Agent: Codex` and `Model: gpt-6.2-sol`.
-- Never run Codex and Claude Code writers on this checkout or `data/warehouse.duckdb` at the same time.
+- **Writer: Claude Code.** The main session acts as the co-founder; builders are Sonnet subagents, reviewers are Opus subagents. `main` matches `origin/main` at `24141aa` plus this handoff commit. No open branches or worktrees.
+- Codex has not written since `b8c64b6`. Never run two writers on this checkout or `data/warehouse.duckdb` at once.
+- **Start the next session inside the repo** (`cd ~/Projects/llm-market-observatory && claude`). That loads `"agent": "cofounder"` and the repo's GateGuard exemptions from `.claude/settings.json`; a session started in `~` loses both.
 
 ## Who did what so far
 
@@ -15,16 +14,17 @@
 
 ## Project state
 
-- Published: repo `Sanjaayyy7/llm-market-observatory` (public). Pages: `https://sanjaayyy7.github.io/llm-market-observatory/`. Check the first CI and Pages runs: `gh run list --limit 5`.
-- Gates done: C0, C1, G0, G3a, G1, G3b, G2, Task 6, G4 (fallback), G5 (**kill tripped: no market estimate in v1.0**), G6 (KM as a dataset measurement, Methods only), G7 (site, exports, docs, security review, Opus review). G8–9 Steps 1–3 (prereg `67fcfb6`, 6 events, descriptive).
-- Baselines at the checkpoint: `make ci` → ruff clean, 125 passed, dbt ci `PASS=197`. `make build` → `PASS=202 WARN=1` (the disclosed `crosswalk_coverage_overall`). Playwright 33 passed. `gitleaks git .` exit 0.
+- **Public:** repo `Sanjaayyy7/llm-market-observatory` with an About box (description, website, 10 topics), MIT `LICENSE`, `CITATION.cff` and README v2. Site: <https://sanjaayyy7.github.io/llm-market-observatory/>, rebuilt every Monday 06:00 UTC by `refresh.yml` (first hosted run green, bot commit `a1e77d6`).
+- **Gates closed:** C0, C1, G0–G9 and Task 12. G5's kill tripped, so there is no market estimate in v1.0. Release R is open.
+- **Owner rulings this session:** a public data product, not a hiring portfolio (no drills, no AI-usage document, no hiring framing); the assistant tooling and commit trailers stay public; MIT license; the owner builds a separate showcase site on Vercel in another session, which is out of scope here.
+- **Baselines at handoff:** `make ci` → ruff clean, 115 passed, dbt ci `PASS=199`. `make build` → `PASS=204 WARN=1` (the disclosed `crosswalk_coverage_overall`). `make site-test` → 45 passed, locally and in CI. gitleaks clean. Live-site content audit: 118/118 models and 8/8 Adoption events match the data; about 30 recomputed numbers match.
 
-## Claude Code resume, in order
+## Next session, in order
 
-1. **Orient.** Open Claude Code from the repo. Its startup instructions point here and to STATUS. Confirm the branch and inspect `git log d403154..HEAD --format='%h %s%n%(trailers:key=Agent,key=Model)'`. Use a single writer and a Claude Code `gN-<slug>` branch for any new commits.
-2. **Close G8–9 from a network-enabled shell.** Put Node 24 on `PATH`, run `make all`, then require `grep -c "Descriptive only: n=" site/dist/adoption.html` → `1`. Check that the verdict matches `site/src/data/event_study.json`. The cached reference is `k_a=6`, `k_b=3`, `matches_prereg=true`. If live inputs change the event list, review the audit before publishing. If a new top-tier first cut fails the dev audit, check the provider deprecations before updating audit or reroute seeds and rerunning. Record the live results and fast-forward local `main` after the gate holds.
-3. **Publish under S1.** The approved docs-only push can target `d403154` explicitly once Git connectivity works. The Adoption and refresh commits need separate owner approval before a push. After owner approval for the first dispatch and a successful push, run `gh workflow run refresh.yml --ref main`, watch the refresh and Pages runs, and verify a new `site/src/data/stamp.json` commit on `main`.
-4. **Release R.** Pushing the `v1.0` tag needs S1 approval. Using the owner’s desktop or Terminal through computer use also needs permission under the Claude cofounder’s P2 rule.
+1. **Orient:** read STATUS `Now:` and this file, then run `git status -sb` and `gh run list --limit 6`.
+2. **Check the Monday 2026-11-23 refresh:** the run should be green, with a new `site/src/data/stamp.json` bot commit and a green Pages run. Risk: Arena's newest data is 2026-11-11 and its SLA is 9 days, so `no_stale_source` fails the run if Arena has not published; the site keeps its last good data. Check the dataset's last update, then agree with the owner whether to wait or change the SLA (with a DECISIONS row). If a new top-tier first cut fails `cut_audit_covers_scored_events`, audit it against the provider's deprecation page before adding seed rows.
+3. **Release v1.0 (owner gate S1):** in one commit, set `version = "1.0.0"` in `pyproject.toml` and `dbt/dbt_project.yml` and run `uv lock` (the lock records the version). After owner approval, tag `v1.0` and push the tag; optionally publish a GitHub Release with notes.
+4. **Out of scope here:** the owner's Vercel showcase site. This repo only supplies its data, through the raw URLs in the README's "Get the data" section.
 
 ## Codex change record
 
@@ -49,7 +49,11 @@
 - **Owner ruling: public data product.** Drills, the drill check and `docs/AI_USAGE.md` removed; planning docs stripped of hiring framing (`3204c79`, `4fdde83`, `9013633`).
 - **Repository hardening.** MIT `LICENSE` and project metadata; `fct_arena_rank` and `source_freshness` moved to `marts/`; `make help` (default goal) and `make site-test`; CI now runs the Playwright suite (first hosted run pending); README rewritten as the entry point; docs index brought up to date.
 
+- **Public polish (2026-11-18).** README v2 (data access, field reference, design choices, screenshots) and `CITATION.cff` (`24141aa`); link-preview tags and a tab icon (`7e84501`); Methods now says the daily table holds one row per LiteLLM snapshot day; GitHub About box filled. CI and Pages green.
+
 ## Debt (not blocking)
+- GitHub's community profile is 42% on purpose: no CONTRIBUTING, code of conduct or issue templates for a solo-maintained data product (independent review, 2026-11-18).
+- One automated live-site run logged 14 `<rect> width -67` console errors on Adoption; 5 targeted reproductions (load, full-page capture, 7 widths, dense hover, every event) logged none.
 
 - The order of `epoch_check.json` `spot_check` rows comes from an unordered `select distinct` (`analysis/epoch_check.py:283`, closed G5 code). It churns bytes, not content.
 - 11 build-time `npm audit` findings, all accepted (DECISIONS 2026-11-18).
