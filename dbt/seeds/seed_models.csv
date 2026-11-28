@@ -9,6 +9,7 @@ claude-3-opus-20240229,anthropic,,claude-3-opus-20240229,false,,,cofounder
 claude-3-sonnet-20240229,anthropic,,claude-3-sonnet-20240229,false,,,cofounder
 claude-fable-5,anthropic,,Claude Fable 5 (High),false,,,cofounder
 claude-fable-5-1,anthropic,,Claude Fable 5.1 (Max),false,,,cofounder
+claude-fable-5-2,anthropic,,Claude Fable 5.2 (Max),false,,,cofounder
 claude-haiku-4-5-20251001,anthropic,,claude-haiku-4-5-20251001,false,,,cofounder
 claude-opus-4-1-20250805,anthropic,,claude-opus-4-1-20250805,false,,,cofounder
 claude-opus-4-20250514,anthropic,,claude-opus-4-20250514,false,,,cofounder
@@ -57,6 +58,7 @@ gemini-3.8-flash,google,,Gemini 3.8 Flash (High),false,,,cofounder
 gemini-4-argon,google,,Gemini 4 Argon (High),false,,,cofounder
 gemini-4-carbon,google,,Gemini 4 Carbon (High),false,,,cofounder
 gemini-4-hydrogen,google,,Gemini 4 Hydrogen (High),false,,,cofounder
+gemini-4-neon,google,,Gemini 4 Neon (High),false,,,cofounder
 gemini-pro,google,,Gemini Pro,false,,,cofounder
 gemma-3-27b-it,google,,Gemma 3 27B IT,true,,,cofounder
 gemma-4-26b-a4b-it,google,,Gemma 4 26B A4B,true,,,cofounder
@@ -91,6 +93,7 @@ gpt-5.6-sol,openai,,GPT-5.6 Sol (xHigh),false,,,cofounder
 gpt-5.6-terra,openai,,GPT-5.6 Terra (xHigh),false,,,cofounder
 gpt-6-astra,openai,,GPT-6 Astra (Max),false,,,cofounder
 gpt-6.1-sol,openai,,GPT-6.1 Sol (Max),false,,,cofounder
+gpt-6.1-terra,openai,,GPT-6.1 Terra (Max),false,,,cofounder
 grok-3-mini,xai,,Grok 3 Mini (High),false,,,cofounder
 grok-3-mini-beta,xai,,Grok 3 Mini Beta,false,,,cofounder
 grok-4-0709,xai,,grok-4-0709,false,,,cofounder

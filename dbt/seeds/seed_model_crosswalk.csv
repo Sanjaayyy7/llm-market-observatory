@@ -2,6 +2,7 @@ source,source_key,canonical_model_id,match_method,is_moving_alias,match_score,ev
 arena,ChatGPT-4o Latest (20250326),chatgpt-4o-latest,manual,true,0.711,https://developers.openai.com/api/docs/deprecations,cofounder
 arena,Claude Fable 5 (High),claude-fable-5,manual,false,0.686,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 arena,Claude Fable 5.1 (Max),claude-fable-5-1,manual,false,0.684,https://platform.claude.com/docs/en/build-with-claude/effort,cofounder
+arena,Claude Fable 5.2 (Max),claude-fable-5-2,manual,false,0.684,https://platform.claude.com/docs/en/build-with-claude/effort,cofounder
 arena,Claude Opus 4.5 (20251101),claude-opus-4-5-20251101,manual,false,0.8,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 arena,"Claude Opus 4.5 (High, 32K, 20251101)",claude-opus-4-5-20251101,manual,false,0.656,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 arena,Claude Opus 4.6,claude-opus-4-6,manual,false,0.8,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
@@ -54,6 +55,7 @@ arena,GPT-5.6 Sol (xHigh),gpt-5.6-sol,manual,false,0.667,https://developers.open
 arena,GPT-5.6 Terra (xHigh),gpt-5.6-terra,manual,false,0.706,https://developers.openai.com/api/docs/deprecations,cofounder
 arena,GPT-6 Astra (Max),gpt-6-astra,manual,false,0.714,https://developers.openai.com/api/docs/models/gpt-6-astra,cofounder
 arena,GPT-6.1 Sol (Max),gpt-6.1-sol,manual,false,0.714,https://developers.openai.com/api/docs/models/gpt-6.1-sol,cofounder
+arena,GPT-6.1 Terra (Max),gpt-6.1-terra,manual,false,0.75,https://developers.openai.com/api/docs/models/gpt-6.1-terra,cofounder
 arena,Gemini 2.0 Flash-Lite Preview (02-05),gemini-2.0-flash-lite-preview-02-05,manual,false,0.861,https://aistudio.google.com/docs/deprecations,cofounder
 arena,Gemini 2.5 Flash,gemini-2.5-flash,manual,false,0.875,https://aistudio.google.com/docs/models,cofounder
 arena,Gemini 2.5 Pro,gemini-2.5-pro,manual,false,0.857,https://aistudio.google.com/docs/models,cofounder
@@ -70,7 +72,8 @@ arena,Gemini 3.7 Flash (High),gemini-3.7-flash,manual,false,0.718,https://aistud
 arena,Gemini 3.8 Flash (High),gemini-3.8-flash,manual,false,0.718,https://aistudio.google.com/docs/models,cofounder
 arena,Gemini 4 Argon (High),gemini-4-argon,manual,false,0.686,https://aistudio.google.com/docs/models,cofounder
 arena,Gemini 4 Carbon (High),gemini-4-carbon,manual,false,0.703,https://aistudio.google.com/docs/models,cofounder
-arena,Gemini 4 Hydrogen (High),gemini-4-hydrogen,manual,false,0.732,https://aistudio.google.com/docs/models,cofounder
+arena,Gemini 4 Hydrogen (High),gemini-4-hydrogen,manual,false,0.732,https://aistudio.google.com/docs/thinking,cofounder
+arena,Gemini 4 Neon (High),gemini-4-neon,manual,false,0.667,https://aistudio.google.com/docs/thinking,cofounder
 arena,Gemini Pro,gemini-pro,manual,false,0.9,https://aistudio.google.com/docs/changelog,cofounder
 arena,Gemini Pro (Dev API),gemini-pro,manual,false,0.6,https://aistudio.google.com/docs/changelog,cofounder
 arena,Gemma 3 27B IT,gemma-3-27b-it,manual,false,0.786,https://aistudio.google.com/docs/changelog,cofounder
@@ -265,6 +268,7 @@ arena,qwen3.7-plus,qwen3.7-plus,exact,true,1.0,,
 arena,qwen3.8-max,qwen3.8-max,exact,false,1.0,,
 epoch,Claude Fable 5,claude-fable-5,manual,false,0.857,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 epoch,Claude Fable 5.1,claude-fable-5-1,manual,false,0.812,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
+epoch,Claude Fable 5.2,claude-fable-5-2,manual,false,0.812,https://platform.claude.com/docs/en/about-claude/models/overview,cofounder
 epoch,Claude Opus 4.5,claude-opus-4-5-20251101,manual,false,0.615,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 epoch,Claude Opus 4.6,claude-opus-4-6,manual,false,0.8,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
 epoch,Claude Opus 4.7,claude-opus-4-7,manual,false,0.8,https://platform.claude.com/docs/en/about-claude/model-deprecations,cofounder
@@ -294,6 +298,7 @@ epoch,GPT-5.6 Sol,gpt-5.6-sol,manual,false,0.909,https://developers.openai.com/a
 epoch,GPT-5.6 Terra,gpt-5.6-terra,manual,false,0.923,https://developers.openai.com/api/docs/deprecations,cofounder
 epoch,GPT-6 Astra,gpt-6-astra,manual,false,0.909,https://developers.openai.com/api/docs/models,cofounder
 epoch,GPT-6.1 Sol,gpt-6.1-sol,manual,false,0.909,https://developers.openai.com/api/docs/models,cofounder
+epoch,GPT-6.1 Terra,gpt-6.1-terra,manual,false,0.923,https://developers.openai.com/api/docs/models/gpt-6.1-terra,cofounder
 epoch,Gemini 2.5 Flash,gemini-2.5-flash,manual,false,0.875,https://aistudio.google.com/docs/models,cofounder
 epoch,Gemini 2.5 Pro (Jun 2025),gemini-2.5-pro,manual,false,0.615,https://aistudio.google.com/docs/models,cofounder
 epoch,Gemini 3.5 Flash,gemini-3.5-flash,manual,false,0.875,https://aistudio.google.com/docs/deprecations,cofounder
@@ -304,6 +309,7 @@ epoch,Gemini 3.8 Flash,gemini-3.8-flash,manual,false,0.875,https://aistudio.goog
 epoch,Gemini 4 Argon,gemini-4-argon,manual,false,0.857,https://aistudio.google.com/docs/models,cofounder
 epoch,Gemini 4 Carbon,gemini-4-carbon,manual,false,0.867,https://aistudio.google.com/docs/models,cofounder
 epoch,Gemini 4 Hydrogen,gemini-4-hydrogen,manual,false,0.882,https://aistudio.google.com/docs/models,cofounder
+epoch,Gemini 4 Neon,gemini-4-neon,manual,false,0.846,https://aistudio.google.com/docs/models,cofounder
 epoch,Grok 4.5,grok-4.5,manual,false,0.875,https://docs.x.ai/developers/models,cofounder
 epoch,Grok 4.6,grok-4.6,manual,false,0.875,https://docs.x.ai/developers/models,cofounder
 epoch,Kimi K2.6,kimi-k2.6,manual,false,0.889,https://platform.kimi.ai/docs/pricing/chat,cofounder
@@ -329,6 +335,7 @@ litellm,claude-3-opus-20240229,claude-3-opus-20240229,exact,false,1.0,,
 litellm,claude-3-sonnet-20240229,claude-3-sonnet-20240229,exact,false,1.0,,
 litellm,claude-fable-5,claude-fable-5,exact,false,1.0,,
 litellm,claude-fable-5-1,claude-fable-5-1,exact,false,1.0,,
+litellm,claude-fable-5-2,claude-fable-5-2,exact,false,1.0,,
 litellm,claude-haiku-4-5-20251001,claude-haiku-4-5-20251001,exact,false,1.0,,
 litellm,claude-opus-4-1-20250805,claude-opus-4-1-20250805,exact,false,1.0,,
 litellm,claude-opus-4-20250514,claude-opus-4-20250514,exact,false,1.0,,
@@ -393,6 +400,7 @@ litellm,gemini/gemini-3.8-flash,gemini-3.8-flash,exact,false,0.821,,
 litellm,gemini/gemini-4-argon,gemini-4-argon,exact,false,0.8,,
 litellm,gemini/gemini-4-carbon,gemini-4-carbon,exact,false,0.811,,
 litellm,gemini/gemini-4-hydrogen,gemini-4-hydrogen,exact,false,0.829,,
+litellm,gemini/gemini-4-neon,gemini-4-neon,exact,false,0.788,,
 litellm,gemini/gemini-pro,gemini-pro,exact,false,0.741,,
 litellm,gemini/gemma-3-27b-it,gemma-3-27b-it,exact,false,0.8,,
 litellm,gemini/gemma-4-26b-a4b-it,gemma-4-26b-a4b-it,exact,false,0.837,,
@@ -436,6 +444,7 @@ litellm,gpt-5.6-sol,gpt-5.6-sol,exact,false,1.0,,
 litellm,gpt-5.6-terra,gpt-5.6-terra,exact,false,1.0,,
 litellm,gpt-6-astra,gpt-6-astra,exact,false,1.0,,
 litellm,gpt-6.1-sol,gpt-6.1-sol,exact,false,1.0,,
+litellm,gpt-6.1-terra,gpt-6.1-terra,exact,false,1.0,,
 litellm,mistral/mistral-large-2402,mistral-large-2402,exact,false,0.818,,
 litellm,mistral/mistral-large-2407,mistral-large-2407,exact,false,0.818,,
 litellm,mistral/mistral-large-2411,mistral-large-2411,exact,false,0.818,,

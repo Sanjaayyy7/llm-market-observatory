@@ -79,6 +79,3 @@ qwen3.6-plus,no_first_party_key,https://github.com/BerriAI/litellm/blob/ea987e78
 qwen3.7-max-preview,candidate_key_unverified,https://github.com/BerriAI/litellm/blob/ea987e785690b8066087896c9bed447b1cadaf00/model_prices_and_context_window.json
 qwen3.8-27b,no_first_party_key,https://github.com/BerriAI/litellm/blob/ea987e785690b8066087896c9bed447b1cadaf00/model_prices_and_context_window.json
 qwq-32b,no_first_party_key,https://github.com/BerriAI/litellm/blob/ea987e785690b8066087896c9bed447b1cadaf00/model_prices_and_context_window.json
-Claude Fable 5.2 (Max),candidate_key_unverified,https://github.com/BerriAI/litellm/blob/36d3fa37f74b9b96f05487a82eee7a94143e4e05/model_prices_and_context_window.json
-GPT-6.1 Terra (Max),candidate_key_unverified,https://github.com/BerriAI/litellm/blob/36d3fa37f74b9b96f05487a82eee7a94143e4e05/model_prices_and_context_window.json
-Gemini 4 Neon (High),candidate_key_unverified,https://github.com/BerriAI/litellm/blob/36d3fa37f74b9b96f05487a82eee7a94143e4e05/model_prices_and_context_window.json
