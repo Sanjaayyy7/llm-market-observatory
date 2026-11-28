@@ -22,7 +22,7 @@
 ## Next session, in order
 
 1. **Orient:** read STATUS `Now:` and this file, then run `git status -sb` and `gh run list --limit 6`.
-2. **Check the Monday 2026-11-23 refresh:** the run should be green, with a new `site/src/data/stamp.json` bot commit and a green Pages run. Risk: Arena's newest data is 2026-11-11 and its SLA is 9 days, so `no_stale_source` fails the run if Arena has not published; the site keeps its last good data. Check the dataset's last update, then agree with the owner whether to wait or change the SLA (with a DECISIONS row). If a new top-tier first cut fails `cut_audit_covers_scored_events`, audit it against the provider's deprecation page before adding seed rows.
+2. **Monday refresh check: done 2026-11-28.** The 2026-11-23 scheduled run failed `crosswalk_uncovered_has_reason` (three new in-scope Arena names, not Arena staleness). Fixed in `b649edc` (DECISIONS 2026-11-27); owner approved the push and a manual dispatch; refresh `46202908355`, CI and Pages green, bot commit `264ed46`. Next scheduled run: Monday 2026-11-30. New top-tier names will keep arriving: a failure of this test means seeding a reason row (or mapping the model), not a code bug.
 3. **Release v1.0 (owner gate S1):** in one commit, set `version = "1.0.0"` in `pyproject.toml` and `dbt/dbt_project.yml` and run `uv lock` (the lock records the version). After owner approval, tag `v1.0` and push the tag; optionally publish a GitHub Release with notes.
 4. **Out of scope here:** the owner's Vercel showcase site. This repo only supplies its data, through the raw URLs in the README's "Get the data" section.
 
