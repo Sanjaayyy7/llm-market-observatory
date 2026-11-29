@@ -296,8 +296,8 @@ epoch,GPT-5.5,gpt-5.5-2026-04-23,manual,false,0.56,https://developers.openai.com
 epoch,GPT-5.6 Luna,gpt-5.6-luna,manual,false,0.917,https://developers.openai.com/api/docs/deprecations,cofounder
 epoch,GPT-5.6 Sol,gpt-5.6-sol,manual,false,0.909,https://developers.openai.com/api/docs/deprecations,cofounder
 epoch,GPT-5.6 Terra,gpt-5.6-terra,manual,false,0.923,https://developers.openai.com/api/docs/deprecations,cofounder
-epoch,GPT-6 Astra,gpt-6-astra,manual,false,0.909,https://developers.openai.com/api/docs/models,cofounder
-epoch,GPT-6.1 Sol,gpt-6.1-sol,manual,false,0.909,https://developers.openai.com/api/docs/models,cofounder
+epoch,GPT-6 Astra,gpt-6-astra,manual,false,0.909,https://developers.openai.com/api/docs/models/gpt-6-astra,cofounder
+epoch,GPT-6.1 Sol,gpt-6.1-sol,manual,false,0.909,https://developers.openai.com/api/docs/models/gpt-6.1-sol,cofounder
 epoch,GPT-6.1 Terra,gpt-6.1-terra,manual,false,0.923,https://developers.openai.com/api/docs/models/gpt-6.1-terra,cofounder
 epoch,Gemini 2.5 Flash,gemini-2.5-flash,manual,false,0.875,https://aistudio.google.com/docs/models,cofounder
 epoch,Gemini 2.5 Pro (Jun 2025),gemini-2.5-pro,manual,false,0.615,https://aistudio.google.com/docs/models,cofounder
