@@ -1,9 +1,9 @@
 {
-  "aj_cut_365": 0.09216829420542129,
-  "km_cut_365": 0.09434775141831853,
+  "aj_cut_365": 0.09191769165083286,
+  "km_cut_365": 0.09408650557738141,
   "outcome_counts": {
     "cut": 9,
-    "still_listed": 58,
+    "still_listed": 61,
     "ended": 39
   },
   "unranked_count": 6,
