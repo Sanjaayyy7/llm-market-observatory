@@ -1,5 +1,5 @@
 {
-  "aj_cut_365": 0.09191769165083286,
+  "aj_cut_365": 0.09193444183192755,
   "km_cut_365": 0.09408650557738141,
   "outcome_counts": {
     "cut": 9,
@@ -7,7 +7,7 @@
     "ended": 39
   },
   "unranked_count": 6,
-  "replay_days": 658,
+  "replay_days": 659,
   "tokencanopy_sources": [
     "openrouter"
   ],
