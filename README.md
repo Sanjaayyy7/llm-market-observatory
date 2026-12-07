@@ -143,8 +143,9 @@ flowchart LR
   their own commit before any outcome was read. [`tests/test_prereg.py`](tests/test_prereg.py) checks that
   the pre-registrations are never edited, that the Epoch seeds match their pinned hashes, and that the
   event-study code was committed after its pre-registration.
-- **Fail loudly on stale data:** the weekly refresh stops before publishing if a source misses its
-  freshness SLA or a new first cut has not been audited.
+- **Fail loudly on stale data:** the weekly refresh stops before publishing if the LiteLLM price source misses its
+  freshness SLA or a new first cut has not been audited. If another source misses its SLA, the refresh still
+  publishes, the Home page marks that source "(stale)", and the run then fails.
 
 ## Where each number comes from
 

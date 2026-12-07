@@ -61,10 +61,20 @@ from mart_launch_price_survival s join int_model_exposure e using (canonical_mod
 """
 
 
+# A model whose 60-day Arena window is still open (relative to Arena's latest data) is pending, not unranked;
+# never-priced models (null listed_at) count as unranked.
+_ARENA_MAX = "(select max(max_date) from source_freshness where source = 'arena')"
+UNRANKED_SQL = ("select count(*) from mart_top_tier_screen where is_unranked and "
+                f"(listed_at is null or cast(listed_at as date) + 60 <= {_ARENA_MAX})")
+PENDING_SQL = ("select count(*) from mart_top_tier_screen where is_unranked and "
+               f"cast(listed_at as date) + 60 > {_ARENA_MAX}")
+
+
 class Stamp(NamedTuple):
     max_dates: dict[str, date]
     litellm_sha7: str
     run_ts: datetime
+    stale_sources: tuple[str, ...] = ()
 
 
 def cut_incidence_365(durations, codes) -> float:
@@ -82,7 +92,9 @@ def _stamp(c) -> Stamp:
         raise ValueError(f"source_freshness missing sources: {missing}")
     sha = c.execute("select commit_sha from stg_litellm__snapshots order by commit_ts desc, snapshot_date desc"
                     " limit 1").fetchone()[0]
-    return Stamp({s: got[s] for s in SOURCES}, sha[:SHA_LEN], datetime.now(UTC))
+    stale = tuple(r[0] for r in c.execute(
+        "select distinct source from source_freshness where is_stale order by source").fetchall())
+    return Stamp({s: got[s] for s in SOURCES}, sha[:SHA_LEN], datetime.now(UTC), stale)
 
 
 def _methods(c, exports: Path, raw: Path) -> dict:
@@ -96,7 +108,8 @@ def _methods(c, exports: Path, raw: Path) -> dict:
         "aj_cut_365": cut_incidence_365(d, code),
         "km_cut_365": json.loads((exports / "headline.json").read_text())["share_cut_365"],
         "outcome_counts": {"cut": code.count(1), "still_listed": code.count(0), "ended": code.count(2)},
-        "unranked_count": one("select count(*) from mart_top_tier_screen where is_unranked"),
+        "unranked_count": one(UNRANKED_SQL),
+        "pending_rank_count": one(PENDING_SQL),
         "replay_days": one("select count(distinct snapshot_date) from stg_litellm__snapshots"),
         "tokencanopy_sources": [r[0] for r in c.execute(TOKENCANOPY_SOURCES_SQL, [tc, tc]).fetchall()],
         "replay_error_days": one("select count(distinct snapshot_date) from read_parquet(?)", str(errs)),
@@ -144,6 +157,7 @@ def export_site(warehouse: Path, out: Path, *, exports: Path = ROOT / "exports",
         (out / "methods.json").write_text(json.dumps(methods, indent=2))
         # stamp last: a failure above never leaves a new stamp beside stale data (the old stamp may then understate)
         (out / "stamp.json").write_text(json.dumps({
+            "stale_sources": list(stamp.stale_sources),
             "max_dates": {s: d.isoformat() for s, d in stamp.max_dates.items()},
             "litellm_sha7": stamp.litellm_sha7, "run_ts": stamp.run_ts.isoformat()}, indent=2))
         return stamp

@@ -127,7 +127,7 @@ display(html`<p>Population: top-tier models with a first-party list price.</p>
 <p>${covered}/${scope} in-scope Arena names map to a priced first-party model (${pct(covered / scope)}).</p>
 <p>${covered / scope < 0.90 ? `Pre-set overall bar 90%: FAILED (${covered}/${scope})` : "Pre-set overall bar 90%: passed"}</p>
 <p>Closed models: ${coveredClosed}/${scopeClosed} (${pct(coveredClosed / scopeClosed)}); 166/211 = 78.7% before names were matched by hand (2026-11-17).</p>
-<p>${M.unranked_count} priced models had no Arena rank within 60 days of listing and are left out of the top-tier set.</p>`);
+<p>${M.unranked_count} priced models had no Arena rank within 60 days of listing and are left out of the top-tier set. ${M.pending_rank_count} more were listed less than 60 days before the latest Arena data and are not screened yet.</p>`);
 display(Inputs.table(codeRows, {layout: "auto", width: {definition: 520}}));
 display(html`<details><summary>All ${uncovered.length} uncovered names</summary>${Inputs.table(uncovered.map((u) => ({name: u.model_name, provider: u.provider,
   weights: u.closed ? "closed" : "open", reason: u.reason_code, evidence: u.evidence_url})), {format: {evidence: link}, layout: "auto"})}</details>`);
@@ -187,7 +187,7 @@ The audit compares the dates recorded in LiteLLM with dated provider announcemen
 | `mart_cut_audit` | audited cut | observed_ts, announced_date, lag_days, source_url (seed `seed_cut_audit.csv`) |
 | `fct_sdk_downloads_daily` | sdk_group × date | Google SDKs summed |
 | `mart_event_study_panel` | series × event_id × sdk_group × rel_day | built only after the pre-registration commit |
-| `source_freshness` | source | run_ts, rows, max_date, sla_days, is_stale |
+| `source_freshness` | source | run_ts, rows, max_date, sla_days, is_stale, blocks_refresh |
 
 **Event-date audit:** every recorded first cut is checked against the provider's own domain for a dated announcement (seed `seed_cut_audit.csv`, evidence URL per row). A cut with no such statement is a data fix.
 

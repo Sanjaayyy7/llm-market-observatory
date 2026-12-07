@@ -227,11 +227,11 @@ unit_tests:
             select cast('tokencanopy' as varchar) as source, cast('2026-11-16 12:00:00+00' as timestamptz) as run_ts, cast(10 as bigint) as rows, cast('2020-01-01' as date) as min_date, cast('2026-11-16' as date) as max_date, cast(false as boolean) as probe
     expect:
       rows:
-        - {source: litellm, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-13", sla_days: 2, is_stale: false}
-        - {source: arena, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-12", sla_days: 2, is_stale: true}
-        - {source: epoch, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-15", sla_days: null, is_stale: false}
-        - {source: pypi, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-14", sla_days: null, is_stale: true}
-        - {source: tokencanopy, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-16", sla_days: null, is_stale: false}
+        - {source: litellm, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-13", sla_days: 2, is_stale: false, blocks_refresh: true}
+        - {source: arena, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-12", sla_days: 2, is_stale: true, blocks_refresh: false}
+        - {source: epoch, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-15", sla_days: null, is_stale: false, blocks_refresh: false}
+        - {source: pypi, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-14", sla_days: null, is_stale: true, blocks_refresh: false}
+        - {source: tokencanopy, run_ts: "2026-11-16 12:00:00+00", rows: 10, max_date: "2026-11-16", sla_days: null, is_stale: false, blocks_refresh: false}
 
   # ---- other staging (R26-R30) ----
   - name: test_pypi_sums_duplicates_latest_run_only

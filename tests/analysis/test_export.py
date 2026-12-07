@@ -18,7 +18,7 @@ PASSTHROUGH = (
 )
 
 
-def build_wh(path, *, approved_bad=False, drop_source=None):
+def build_wh(path, *, approved_bad=False, drop_source=None, stale=(), screen=None):
     c = duckdb.connect(str(path))
     c.execute("create table seed_model_crosswalk(source varchar, source_key varchar, canonical_model_id varchar,"
               " match_method varchar, approved_by varchar)")
@@ -35,18 +35,20 @@ def build_wh(path, *, approved_bad=False, drop_source=None):
     c.execute("insert into stg_litellm__snapshots values ('2024-01-01','aaaaaaa111','2024-01-01 00:00:00+00','k-ok'),"
               "('2024-01-20','bbbbbbb222','2024-01-20 00:00:00+00','other'),"
               "('2024-02-01','ccccccc333','2024-02-01 00:00:00+00','other')")
-    c.execute("create table source_freshness(source varchar, max_date date)")
-    for s in SOURCES:
+    c.execute("create table source_freshness(source varchar, max_date date, is_stale boolean)")
+    for s in reversed(SOURCES):  # reverse order so the stamp's sort is tested
         if s != drop_source:
-            c.execute(f"insert into source_freshness values ('{s}','2024-02-01')")
+            c.execute(f"insert into source_freshness values ('{s}','2024-02-01',{s in stale})")
     c.execute("create table mart_launch_price_survival(canonical_model_id varchar, days_at_launch_price bigint,"
               " censored boolean)")
     c.execute("insert into mart_launch_price_survival values ('m1',100,false),('m2',200,true),('m3',50,true)")
     c.execute("create table int_model_exposure(canonical_model_id varchar, end_ts timestamptz)")
     c.execute("insert into int_model_exposure values ('m1','2024-01-05 00:00:00+00'),"
               "('m2','2024-02-01 00:00:00+00'),('m3','2024-01-05 00:00:00+00')")
-    c.execute("create table mart_top_tier_screen(canonical_model_id varchar, is_unranked boolean)")
-    c.execute("insert into mart_top_tier_screen values ('m1',true),('m2',false)")
+    c.execute("create table mart_top_tier_screen(canonical_model_id varchar, is_unranked boolean,"
+              " listed_at timestamptz)")
+    for row in screen or [("m1", True, "2023-01-01"), ("m2", False, "2023-01-01")]:
+        c.execute("insert into mart_top_tier_screen values (?, ?, ?)", list(row))
     c.execute("create table seed_crosswalk_uncovered(model_name varchar, reason_code varchar, evidence_url varchar)")
     c.execute("create table int_crosswalk_coverage(model_name varchar, provider varchar, closed boolean,"
               " covered boolean)")
@@ -101,12 +103,26 @@ def test_export_refuses_unapproved_crosswalk(tmp_path):
     assert not out.exists() or not list(out.iterdir())
 
 
+def test_stamp_lists_stale_sources(tmp_path):
+    st, out = run(tmp_path, stale=("pypi", "arena"))
+    assert json.loads((out / "stamp.json").read_text())["stale_sources"] == ["arena", "pypi"]
+    assert st.stale_sources == ("arena", "pypi")
+
+
+def test_unranked_count_excludes_open_windows(tmp_path):
+    # Arena max_date is 2024-02-01: A listed 61 days before, B 10 days before
+    run(tmp_path, screen=[("a", True, "2023-12-02"), ("b", True, "2024-01-22")])
+    m = json.loads((tmp_path / "out/methods.json").read_text())
+    assert m["unranked_count"] == 1 and m["pending_rank_count"] == 1
+
+
 def test_stamp_has_all_sources(tmp_path):
     st, out = run(tmp_path)
     j = json.loads((out / "stamp.json").read_text())
     assert set(st.max_dates) == set(SOURCES) == set(j["max_dates"])
     assert st.litellm_sha7 == "ccccccc" == j["litellm_sha7"]
     assert st.run_ts.tzinfo is not None
+    assert st.stale_sources == () and j["stale_sources"] == []
     assert (out / "methods.json").exists() and (out / "reroute_lag.parquet").exists()
     lag = duckdb.sql(f"select lag_days from '{out}/reroute_lag.parquet'").fetchone()[0]
     assert lag == 10  # last_listed 01-01, next snapshot 01-20, reroute 01-10

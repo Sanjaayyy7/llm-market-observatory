@@ -26,6 +26,7 @@ select
     l.max_date,
     s.sla_days,
     -- +1 = publication day; anchored to the run, not current_date
-    cast(l.run_ts at time zone 'UTC' as date) - l.max_date > coalesce(s.sla_days, 0) + 1 as is_stale
+    cast(l.run_ts at time zone 'UTC' as date) - l.max_date > coalesce(s.sla_days, 0) + 1 as is_stale,
+    l.source = 'litellm' as blocks_refresh
 from latest l
 left join sla s using (source)

@@ -49,6 +49,11 @@ test("home: question, headline and stamp fit above the fold", async ({page}, inf
   expect(headline).toContain("no market estimate");
   expect(headline).not.toMatch(/\d+(\.\d+)?%/);
   expect(await page.locator("main").innerText()).not.toMatch(/\d+(\.\d+)?%/);
+  const stamp = JSON.parse(readFileSync(fileURLToPath(new URL("../src/data/stamp.json", import.meta.url)), "utf8"));
+  const stampText = await page.locator("[data-testid=stamp]").innerText();
+  const stale = stamp.stale_sources ?? [];
+  for (const s of stale) expect(stampText).toContain(`${stamp.max_dates[s]} (stale)`);
+  if (!stale.length) expect(stampText).not.toContain("(stale)");
   await page.screenshot({path: `test-results/home-${info.project.name}.png`, fullPage: true});
 });
 
