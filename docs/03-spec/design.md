@@ -230,8 +230,8 @@ MetricFlow semantic models mirror these for G10 only. If G10 is cut, the definit
 
 ## 10. Freshness and quality
 - `source_freshness` is computed every run.
-- `dbt source freshness`-style checks plus a singular test fail the build when any source is past its SLA.
-- CI on `main` therefore goes red when data is stale (chair: decay).
+- `dbt source freshness`-style checks plus a singular test fail the build when the price source (`litellm`) is past its SLA, so stale prices are never published.
+- Any other source past its SLA is still published and marked "(stale)" in the Home data stamp. The refresh then fails at its last step, so CI on `main` still goes red while any data is stale (chair: decay; mini-council 2026-12-07, Task 13).
 - Replay errors and schema drift are counted and surfaced on the Methods page.
 
 ## 11. CI/CD
