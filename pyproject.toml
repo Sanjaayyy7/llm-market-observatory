@@ -1,6 +1,6 @@
 [project]
 name = "llm-market-observatory"
-version = "0.1.0"
+version = "1.0.0"
 description = "Governed daily history of first-party LLM API list prices, rebuilt from LiteLLM's git history"
 readme = "README.md"
 license = "MIT"
