@@ -61,11 +61,11 @@ from mart_launch_price_survival s join int_model_exposure e using (canonical_mod
 """
 
 
-# A model whose 60-day Arena window is still open (relative to Arena's latest data) is pending, not unranked;
-# never-priced models (null listed_at) count as unranked.
+# A model whose 60-day Arena window is still open (relative to Arena's latest data) is pending, not unranked
+# (is_unranked already implies a non-null listed_at).
 _ARENA_MAX = "(select max(max_date) from source_freshness where source = 'arena')"
 UNRANKED_SQL = ("select count(*) from mart_top_tier_screen where is_unranked and "
-                f"(listed_at is null or cast(listed_at as date) + 60 <= {_ARENA_MAX})")
+                f"cast(listed_at as date) + 60 <= {_ARENA_MAX}")
 PENDING_SQL = ("select count(*) from mart_top_tier_screen where is_unranked and "
                f"cast(listed_at as date) + 60 > {_ARENA_MAX}")
 
