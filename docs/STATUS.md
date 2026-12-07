@@ -1,8 +1,8 @@
 # STATUS — LLM Market Observatory
 
-**Updated:** 2026-11-18 · **Now:** v1.0 is content-complete: every gate and the weekly refresh are closed and live, the live-site content audit is clean, and the repository is hardened (README v2, MIT license, citation file, CI browser tests). Next: check the Monday 2026-11-23 refresh, then the release, **S1**: the owner approves pushing the `v1.0` tag. See [HANDOFF.md](HANDOFF.md).
+**Updated:** 2026-12-07 · **Now:** v1.0 is content-complete and the `1.0.0` release commit is on local `main`. The 2026-12-07 scheduled refresh failed `no_stale_source` on Arena: upstream LMArena has not published the `text` configs since 2026-11-22 (lag 15 d > `sla_days` 9 + 1). That is the designed decay alarm (design §10), not a bug; the live site keeps the 2026-11-30 data. Next: **S1**, the owner approves pushing `main` and the `v1.0` tag. See [HANDOFF.md](HANDOFF.md).
 **Owner:** the `cofounder` agent (`.claude/agents/cofounder.md`). The human owner is involved only at the owner gates marked **bold** below.
-**Next assistant:** Claude Code’s `cofounder` agent, resuming from the tip of `codex/g12-refresh`. See [HANDOFF.md](HANDOFF.md) for the Codex report, approval scope and exact verification steps.
+**Next assistant:** Claude Code’s `cofounder` agent, resuming from `main`. See [HANDOFF.md](HANDOFF.md) for the Codex report, approval scope and exact verification steps.
 **Grand plan:** `docs/00-charter/2026-11-10-grand-plan.md` · **Decisions:** `docs/DECISIONS.md`
 
 ## Done
@@ -66,7 +66,7 @@ Each row closes only when its checkpoint holds. Gate evidence goes in the body o
 | G7 | 10 | Exports, site, docs, Pages | Export test passes. Playwright at 1280 and 375 px passes. gitleaks clean. `security-review` + reviewer pass | **P3: Node 24 default, gitleaks, Playwright browser (if not cached). S1: owner approves `gh repo create`, first push and Pages** | done (merged locally): export tests 6 passed; Playwright 33 passed at 1280/375/dark, axe contrast 0; gitleaks 8.30.1 clean (100+ commits); security review + Opus review (1 BLOCK, 4 SHOULD, all resolved; re-review clean). published 2026-11-18 (S1), ci + pages green |
 | G8–9 | 11 | Descriptive adoption view | Prereg commit precedes the code; `make all` succeeds and the built page has one verdict line | kill: <8 events → descriptive | done: live `make all` exit 0, dev `PASS=204 WARN=1`; verdict count `1`; `k_a=6`, `k_b=3`, `matches_prereg=true`; Playwright 45 passed; Opus review 0 BLOCK, 4 of 5 WARN fixed, 1 logged as debt |
 | — | 12 | Weekly refresh | `gh workflow run refresh.yml` green, with a new stamp commit and a successful Pages run | **S1: push and first dispatch** | done 2026-11-18: owner S1 approved push + dispatch. CI `44326301780` and Pages `44326301523` green at `9c51754`; refresh `44326536988` green (cold cache, `make all` on the runner), bot commit `a1e77d6` (`Agent: refresh-workflow`, new `run_ts`, LiteLLM `c030ffb`), dispatched Pages `44326837429` green. Headline and event keys unchanged; live verdict count 1 |
-| R | — | v1.0 release | The owner approves the `v1.0` tag push | **S1: tag push** | todo |
+| R | — | v1.0 release | The owner approves the `v1.0` tag push | **S1: tag push** | ready 2026-12-07: version `1.0.0` in `pyproject.toml`, `dbt_project.yml` and `uv.lock`; `make ci` ruff clean, 115 passed, dbt ci `PASS=199`; negative control `uv lock --check` exit 1 on a planted version mismatch, 0 restored. Awaiting S1 |
 
 ## C1 checklist
 
