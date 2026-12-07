@@ -28,7 +28,7 @@
       "after_prereg": false,
       "ratio": 1.1677646308735616,
       "incomplete_window": false,
-      "placebo_share_le": 0.48,
+      "placebo_share_le": 0.52,
       "control_ratio": 1.0172914748907576
     },
     {
@@ -54,10 +54,10 @@
         "mistral-large-4"
       ],
       "after_prereg": false,
-      "ratio": null,
-      "incomplete_window": true,
-      "placebo_share_le": null,
-      "control_ratio": null
+      "ratio": 1.0157400705166217,
+      "incomplete_window": false,
+      "placebo_share_le": 0.24,
+      "control_ratio": 1.0392347183406732
     },
     {
       "series": "A",
@@ -70,7 +70,7 @@
       "after_prereg": false,
       "ratio": 1.1070767989916597,
       "incomplete_window": false,
-      "placebo_share_le": 0.48,
+      "placebo_share_le": 0.47,
       "control_ratio": 1.1127161638598624
     },
     {
@@ -101,7 +101,7 @@
       "after_prereg": false,
       "ratio": 0.8560852416411312,
       "incomplete_window": false,
-      "placebo_share_le": 0.27,
+      "placebo_share_le": 0.28,
       "control_ratio": 0.8313318466895097
     },
     {
@@ -115,7 +115,7 @@
       "after_prereg": false,
       "ratio": 0.972603775550971,
       "incomplete_window": false,
-      "placebo_share_le": 0.21
+      "placebo_share_le": 0.14
     },
     {
       "series": "B",
@@ -128,7 +128,7 @@
       "after_prereg": false,
       "ratio": 1.1070767989916597,
       "incomplete_window": false,
-      "placebo_share_le": 0.48
+      "placebo_share_le": 0.47
     },
     {
       "series": "B",
@@ -143,7 +143,7 @@
       "after_prereg": false,
       "ratio": 1.1826091483342938,
       "incomplete_window": false,
-      "placebo_share_le": 0.79
+      "placebo_share_le": 0.78
     }
   ]
 }
