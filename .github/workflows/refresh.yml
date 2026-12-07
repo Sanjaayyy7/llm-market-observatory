@@ -52,4 +52,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Fail if a source is past its freshness SLA (data already published)
-        run: uv run python -c 'import json, sys; s = json.load(open("site/src/data/stamp.json"))["stale_sources"]; sys.exit(f"stale sources: {s}" if s else 0)'
+        # block scalar: a plain scalar cannot hold ": ", and an unparseable file silently drops the cron
+        run: |
+          uv run python -c 'import json, sys; s = json.load(open("site/src/data/stamp.json"))["stale_sources"]; sys.exit(f"stale sources: {s}" if s else 0)'
